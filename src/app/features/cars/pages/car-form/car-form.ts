@@ -47,8 +47,7 @@ export class CarForm implements OnInit {
   }
 
   carForm = this.formBuilder.nonNullable.group({
-    make: ['', [Validators.required, Validators.minLength(2),
-      Validators.maxLength(30), notBlank, forbiddenValue("test")]],
+    make: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(30), notBlank, forbiddenValue("test")]],
     model: ['', [Validators.required, Validators.maxLength(30), notBlank]],
     year: this.formBuilder.control<number | null>(null, [Validators.min(1950),
         Validators.max(this.currentYear + 1),
